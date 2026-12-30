@@ -1,9 +1,8 @@
 class TranscribeBlood < Formula
   desc "Local speech recognition on Apple Silicon with Metal"
-  homepage "https://github.com/chocochu/homebrew-tap"
-  url "https://github.com/chocochu/homebrew-tap/releases/download/transcribe-blood-0.1.0-preview.2/transcribe-blood-0.1.0-preview.2-arm64-macos.tar.gz"
-  version "0.1.0-preview.2"
-  sha256 "75f7500545b787dac2030c00dc22bc29a8d9563a2ef35b99a76f364c01dc4f8c"
+  homepage "https://github.com/chocochu/transcribe.blood"
+  url "https://github.com/chocochu/homebrew-tap/releases/download/transcribe-blood-0.1.0/transcribe-blood-0.1.0-arm64-macos.tar.gz"
+  sha256 "75fd29a52ac737f16136e89c3faec96410915c5e54fc2efd68e06f0c1f597cab"
   license "MIT"
 
   depends_on arch: :arm64

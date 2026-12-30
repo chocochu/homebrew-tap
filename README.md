@@ -1,9 +1,14 @@
 # transcribe.blood for Homebrew
 
-Transcribe a 16 kHz mono WAV on an Apple Silicon Mac running macOS 15 or later. Install [Homebrew](https://brew.sh/) first.
+Install the [transcribe.blood](https://github.com/chocochu/transcribe.blood) CLI with [Homebrew](https://brew.sh/) on an Apple Silicon Mac running macOS 15 or later.
 
 ```sh
 brew install chocochu/tap/transcribe-blood
+```
+
+Transcribe a 16 kHz mono WAV in English.
+
+```sh
 transcribe -m parakeet recording.wav
 ```
 
