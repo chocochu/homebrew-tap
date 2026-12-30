@@ -1,0 +1,38 @@
+# transcribe.blood for Homebrew
+
+Transcribe a 16 kHz mono WAV on an Apple Silicon Mac running macOS 15 or later. Install [Homebrew](https://brew.sh/) first.
+
+```sh
+brew install chocochu/tap/transcribe-blood
+transcribe -m parakeet recording.wav
+```
+
+Homebrew installs the CLI only. On first use, `transcribe` downloads the selected model from Hugging Face and verifies its SHA-256 checksum. Later runs work offline. Your audio stays on your Mac.
+
+## Choose a model
+
+| Name | Model | Download |
+| --- | --- | ---: |
+| `parakeet` | [Parakeet Unified English 0.6B](https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf) | 731 MB |
+| `qwen` | [Qwen3-ASR 1.7B multilingual](https://huggingface.co/handy-computer/Qwen3-ASR-1.7B-gguf) | 2.19 GB |
+| `qwen-hk` | [Koelony Qwen3-ASR Cantonese HK v2.1](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK-GGUF) | 2.19 GB |
+
+```sh
+transcribe -m qwen recording.wav
+transcribe -m qwen-hk -l yue recording.wav
+transcribe -m parakeet --live recording.wav
+```
+
+`--live` replays a file at speaking speed and prints replaceable previews to stderr. The final transcript goes to stdout. To use a compatible local model without downloading anything, run `transcribe -m ./model.gguf recording.wav`. An existing file named exactly like a model takes precedence.
+
+## Manage downloads
+
+```sh
+transcribe models list
+transcribe models pull qwen
+transcribe models remove qwen
+```
+
+Use `pull` to prepare for offline use. It prints the model path. Homebrew upgrades and uninstalls leave models in `~/Library/Application Support/transcribe.blood/models`. To free the space, remove unwanted models before uninstalling the CLI.
+
+The [MIT license](LICENSE) covers this tap. Each model has its own terms.
